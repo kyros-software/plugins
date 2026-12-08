@@ -1,0 +1,29 @@
+name: check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  # The catalog is valid, and nothing internal to Kyros is published (tree and history).
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: catalog parses and every plugin is pinned
+        run: |
+          node -e '
+            const m = JSON.parse(require("fs").readFileSync(".claude-plugin/marketplace.json", "utf8"));
+            for (const p of m.plugins) {
+              const s = p.source;
+              if (typeof s === "object" && s.source === "github" && !(s.ref || s.sha)) {
+                console.error(`${p.name}: not pinned to a ref or sha`); process.exit(1);
+              }
+            }
+            console.log(`${m.name}: ${m.plugins.length} plugin(s), all pinned`);'
+      - uses: kyros-software/.github/publication-check@main
+        with:
+          history: "true"
+          private-patterns: ${{ secrets.PUBLICATION_CHECK_PRIVATE_PATTERNS }}
