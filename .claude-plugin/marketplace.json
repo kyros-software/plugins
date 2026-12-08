@@ -1,0 +1,22 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "kyros-software",
+  "description": "Claude Code plugins by Kyros Software.",
+  "owner": {
+    "name": "Kyros Software",
+    "email": "info@kyros-software.com",
+    "url": "https://github.com/kyros-software"
+  },
+  "plugins": [
+    {
+      "name": "tandem",
+      "description": "A shared Chrome browser for you and Claude: you clear captchas, logins and certificates, Claude carries on in the same window, and it remembers how each site is navigated.",
+      "source": {
+        "source": "github",
+        "repo": "kyros-software/tandem",
+        "ref": "v0.13.1"
+      },
+      "category": "productivity"
+    }
+  ]
+}
