@@ -17,6 +17,16 @@
         "ref": "v0.13.1"
       },
       "category": "productivity"
+    },
+    {
+      "name": "catastro",
+      "description": "A work registry for you and your agents: what is open, in progress or blocked, on which resource, who has the ball, and an append-only journal of what was done. Plain markdown with its own git history.",
+      "source": {
+        "source": "github",
+        "repo": "kyros-software/catastro",
+        "ref": "v0.1.0"
+      },
+      "category": "productivity"
     }
   ]
 }
